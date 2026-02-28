@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финансовый помощник Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div id="app" class="app">
+        <!-- Шапка с балансом -->
+        <header class="header">
+            <h1>💰 Финансы Pro</h1>
+            <div class="balance-card">
+                <span class="balance-label">Баланс</span>
+                <span class="balance-amount" id="balance">0 ₽</span>
+            </div>
+        </header>
+
+        <!-- Навигационные вкладки -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="income">Доходы</button>
+            <button class="tab-btn" data-tab="debts">Долги</button>
+            <button class="tab-btn" data-tab="invest">Инвестиции</button>
+            <button class="tab-btn" data-tab="stats">Статистика</button>
+        </nav>
+
+        <!-- Вкладка Доходы -->
+        <section id="income-tab" class="tab-content active">
+            <div class="card">
+                <h2>➕ Добавить доход</h2>
+                <div class="input-group">
+                    <input type="number" id="incomeAmount" placeholder="Сумма" min="0" step="100">
+                    <select id="incomePeriod">
+                        <option value="daily">Ежедневно</option>
+                        <option value="weekly">Еженедельно</option>
+                        <option value="monthly">Ежемесячно</option>
+                        <option value="yearly">Ежегодно</option>
+                    </select>
+                    <input type="text" id="incomeSource" placeholder="Источник (необязательно)">
+                    <button class="btn btn-primary" id="addIncomeBtn">Добавить доход</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>⚙️ Распределение</h2>
+                <div class="sliders">
+                    <div class="slider-item">
+                        <label>📋 Долги <span id="debtPercent">30</span>%</label>
+                        <input type="range" id="debtSlider" min="0" max="100" value="30">
+                    </div>
+                    <div class="slider-item">
+                        <label>🛒 Расходы <span id="expensesPercent">40</span>%</label>
+                        <input type="range" id="expensesSlider" min="0" max="100" value="40">
+                    </div>
+                    <div class="slider-item">
+                        <label>📈 Инвестиции <span id="investPercent">30</span>%</label>
+                        <input type="range" id="investSlider" min="0" max="100" value="30">
+                    </div>
+                </div>
+                <button class="btn btn-secondary" id="saveDistributionBtn">Сохранить распределение</button>
+            </div>
+
+            <div class="card">
+                <h2>📊 Последние расходы</h2>
+                <div id="expensesList" class="list-placeholder">Нет расходов</div>
+            </div>
+        </section>
+
+        <!-- Вкладка Долги -->
+        <section id="debts-tab" class="tab-content">
+            <div class="card">
+                <h2>➕ Добавить долг</h2>
+                <div class="input-group">
+                    <input type="text" id="debtName" placeholder="Название / кому">
+                    <input type="number" id="debtAmount" placeholder="Сумма" min="0">
+                    <input type="number" id="debtInterest" placeholder="Процент % годовых" min="0" step="0.1">
+                    <input type="date" id="debtDeadline">
+                    <select id="debtPriority">
+                        <option value="high">🔴 Высокий приоритет</option>
+                        <option value="medium" selected>🟡 Средний</option>
+                        <option value="low">🟢 Низкий</option>
+                    </select>
+                    <button class="btn btn-primary" id="addDebtBtn">Добавить долг</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📋 Список долгов</h2>
+                <div id="debtsList" class="list-placeholder">Нет долгов</div>
+            </div>
+
+            <div class="card">
+                <h2>⏱️ Прогноз погашения</h2>
+                <div id="repaymentForecast" class="forecast-card">Добавьте долги для расчёта</div>
+            </div>
+        </section>
+
+        <!-- Вкладка Инвестиции -->
+        <section id="invest-tab" class="tab-content">
+            <div class="card">
+                <h2>➕ Добавить инвестицию</h2>
+                <div class="input-group">
+                    <input type="text" id="investName" placeholder="Название">
+                    <input type="number" id="investAmount" placeholder="Сумма" min="0">
+                    <input type="number" id="investReturn" placeholder="Ожидаемая доходность % годовых" min="0" step="0.1">
+                    <select id="investRisk">
+                        <option value="low">🟢 Низкий риск</option>
+                        <option value="medium" selected>🟡 Средний</option>
+                        <option value="high">🔴 Высокий</option>
+                    </select>
+                    <select id="investType">
+                        <option value="stocks">Акции</option>
+                        <option value="bonds">Облигации</option>
+                        <option value="realty">Недвижимость</option>
+                        <option value="crypto">Криптовалюта</option>
+                        <option value="other">Другое</option>
+                    </select>
+                    <button class="btn btn-primary" id="addInvestBtn">Добавить инвестицию</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📊 Портфель</h2>
+                <div id="investmentsList" class="list-placeholder">Нет инвестиций</div>
+            </div>
+
+            <div class="card">
+                <h2>📈 Прогноз доходности</h2>
+                <div id="investForecast" class="forecast-card">Добавьте инвестиции для расчёта</div>
+            </div>
+        </section>
+
+        <!-- Вкладка Статистика -->
+        <section id="stats-tab" class="tab-content">
+            <div class="card">
+                <h2>📊 Общая статистика</h2>
+                <div id="statsGrid" class="stats-grid"></div>
+            </div>
+            <div class="card">
+                <h2>💡 Советы</h2>
+                <div id="tips" class="tips-card">Анализируем...</div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
